@@ -22,12 +22,12 @@ const CopyButton = ({ getCode }: { getCode: () => string }) => {
   return (
     <button
       onClick={handleCopy}
-      className={`flex items-center justify-center p-2 rounded-md shadow-sm transition-all duration-200 border group cursor-pointer ${
+      className={`flex items-center justify-center p-2 rounded-md transition-all duration-200 group cursor-pointer ${
         status === 'idle'
-          ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border-slate-700'
+          ? 'bg-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800/30'
           : status === 'copied'
-          ? 'bg-emerald-900 border-emerald-700 text-emerald-400'
-          : 'bg-red-900 border-red-700 text-red-400'
+          ? 'bg-transparent text-emerald-500'
+          : 'bg-transparent text-red-500'
       }`}
       title="Copy code"
       aria-label="Copy code"
