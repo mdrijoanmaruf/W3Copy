@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+.w3copy-btn-wrapper {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+}
