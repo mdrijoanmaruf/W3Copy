@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Copy, Power } from 'lucide-react';
+import { Power } from 'lucide-react';
 import './content.css';
 
 const Popup = () => {
@@ -29,8 +29,8 @@ const Popup = () => {
       
       {/* Header */}
       <div className="flex flex-col items-center gap-4 mt-2">
-        <div className="p-4 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/30">
-          <Copy size={32} className="text-white" />
+        <div className="flex items-center justify-center p-2 bg-slate-800 rounded-2xl shadow-lg shadow-black/40 border border-slate-700/50">
+          <img src="/logo.png" alt="W3Copy Logo" className="w-12 h-12 object-contain" />
         </div>
         <div className="text-center">
           <h1 className="text-2xl font-bold tracking-tight text-white mb-1">W3Copy</h1>
