@@ -6,3 +6,7 @@
   right: 8px;
   z-index: 10;
 }
+
+body.w3copy-disabled .w3copy-btn-wrapper {
+  display: none !important;
+}

@@ -91,6 +91,27 @@ const init = () => {
     childList: true,
     subtree: true,
   });
+  
+  // State management
+  const applyState = (enabled: boolean) => {
+    if (enabled) {
+      document.body.classList.remove('w3copy-disabled');
+    } else {
+      document.body.classList.add('w3copy-disabled');
+    }
+  };
+
+  if (typeof chrome !== 'undefined' && chrome.storage) {
+    chrome.storage.local.get(['w3copy_enabled'], (result) => {
+      applyState(result.w3copy_enabled !== false);
+    });
+
+    chrome.storage.onChanged.addListener((changes, namespace) => {
+      if (namespace === 'local' && changes.w3copy_enabled) {
+        applyState(changes.w3copy_enabled.newValue as boolean);
+      }
+    });
+  }
 };
 
 if (document.readyState === 'loading') {

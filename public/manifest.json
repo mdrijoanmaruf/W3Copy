@@ -3,7 +3,10 @@
   "name": "W3Copy",
   "version": "1.0.0",
   "description": "Copy W3Schools code with one click.",
-  "permissions": [],
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [

@@ -5,13 +5,15 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    emptyOutDir: true,
     rollupOptions: {
       input: {
         content: 'src/content.tsx'
       },
       output: {
-        entryFileNames: '[name].js',
-        assetFileNames: '[name].[ext]'
+        entryFileNames: 'content.js',
+        assetFileNames: 'content.[ext]',
+        inlineDynamicImports: true
       }
     }
   }

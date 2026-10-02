@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build:content": "vite build --config vite.config.content.ts",
+    "build:popup": "vite build --config vite.config.popup.ts",
+    "build": "tsc -b && npm run build:content && npm run build:popup",
     "lint": "oxlint",
     "preview": "vite preview"
   },
