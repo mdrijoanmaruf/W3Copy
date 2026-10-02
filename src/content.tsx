@@ -43,6 +43,8 @@ const injectButtons = () => {
   const codeBlocks = document.querySelectorAll('.w3-code');
   
   codeBlocks.forEach((block) => {
+    // Skip our own off-screen clones
+    if ((block as HTMLElement).dataset.w3copyClone) return;
     if (block.querySelector('.w3copy-btn-wrapper')) return;
 
     if (window.getComputedStyle(block).position === 'static') {
@@ -51,19 +53,39 @@ const injectButtons = () => {
 
     const wrapper = document.createElement('div');
     wrapper.className = 'w3copy-btn-wrapper';
-    
-    // We insert as the first child or append. Append is fine because of absolute positioning.
     block.appendChild(wrapper);
 
     const root = createRoot(wrapper);
     root.render(
       <CopyButton
         getCode={() => {
+          // Clone the block and remove our injected button from it
           const clone = block.cloneNode(true) as HTMLElement;
           const injectedWrapper = clone.querySelector('.w3copy-btn-wrapper');
           if (injectedWrapper) injectedWrapper.remove();
-          
-          return clone.innerText.trim();
+
+          // Mark the clone so our MutationObserver ignores it
+          clone.dataset.w3copyClone = 'true';
+
+          // Attach off-screen so the browser applies CSS (white-space: pre-wrap)
+          // IMPORTANT: use opacity:0 not visibility:hidden — innerText skips visibility:hidden elements
+          clone.style.position = 'absolute';
+          clone.style.left = '-9999px';
+          clone.style.top = '-9999px';
+          clone.style.opacity = '0';
+          clone.style.pointerEvents = 'none';
+          document.body.appendChild(clone);
+
+          // innerText now correctly reads newlines and indentation
+          let text = clone.innerText;
+
+          // Clean up
+          document.body.removeChild(clone);
+
+          // Replace non-breaking spaces (\u00A0) with normal spaces
+          text = text.replace(/\u00A0/g, ' ');
+
+          return text.trim();
         }}
       />
     );
@@ -119,3 +141,8 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+
+
+
+
