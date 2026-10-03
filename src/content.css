@@ -10,3 +10,8 @@
 body.w3copy-disabled .w3copy-btn-wrapper {
   display: none !important;
 }
+
+.w3copy-editor-btn {
+  right: 20px;
+  z-index: 20;
+}

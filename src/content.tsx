@@ -24,7 +24,7 @@ const CopyButton = ({ getCode }: { getCode: () => string }) => {
       onClick={handleCopy}
       className={`flex items-center justify-center p-2 rounded-md transition-all duration-200 group cursor-pointer ${
         status === 'idle'
-          ? 'bg-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800/30'
+          ? 'bg-transparent text-slate-400 hover:text-black'
           : status === 'copied'
           ? 'bg-transparent text-emerald-500'
           : 'bg-transparent text-red-500'
@@ -89,6 +89,33 @@ const injectButtons = () => {
         }}
       />
     );
+  });
+
+  injectEditorButtons();
+};
+
+// Try-it compiler pages (CodeMirror editor): read live code from rendered lines
+const getEditorCode = (cm: Element): string => {
+  const lines = cm.querySelectorAll('.CodeMirror-code .CodeMirror-line');
+  if (lines.length) {
+    return Array.from(lines)
+      .map((l) => (l.textContent || '').replace(/\u200B/g, '').replace(/\u00A0/g, ' '))
+      .join('\n')
+      .replace(/\s+$/, '');
+  }
+  const ta = document.getElementById('textareaCode') as HTMLTextAreaElement | null;
+  return (ta?.value || '').trim();
+};
+
+const injectEditorButtons = () => {
+  document.querySelectorAll('#textareawrapper .CodeMirror').forEach((cm) => {
+    if (cm.querySelector('.w3copy-btn-wrapper')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'w3copy-btn-wrapper w3copy-editor-btn';
+    cm.appendChild(wrapper);
+
+    createRoot(wrapper).render(<CopyButton getCode={() => getEditorCode(cm)} />);
   });
 };
 
