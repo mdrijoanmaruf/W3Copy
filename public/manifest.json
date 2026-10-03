@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "W3Copy",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Copy W3Schools code with one click.",
   "icons": {
     "16": "logo.png",
